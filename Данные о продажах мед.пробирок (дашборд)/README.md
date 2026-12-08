@@ -64,6 +64,8 @@
 
 ![Вкладка «Аннотация дашборда»](images/dashboard_annotation.png)
 
+![Вкладка «Аннотация дашборда»](images/analytical_note.png)
+
 </details>
 
 - Описание основных метрик дашборда
