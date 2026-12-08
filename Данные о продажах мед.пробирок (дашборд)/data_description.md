@@ -3,20 +3,7 @@
 ## Источник
 
 - **СУБД:** PostgreSQL (учебная база курса).
-- **Схема:** `bi_practicum`.
 - **Период данных:** 01.01.2023 – 31.12.2024.
-
-## Схема данных
-
-Модель данных — «звезда»: таблица фактов `medtube_sales` и справочники, присоединённые по ключевым полям.
-
-```
-                    medtube_products (product_id)
-                    medtube_suppliers (supplier_id)
-medtube_sales  ──── medtube_customer (customer_type_id)
-                    medtube_channels (sales_channel_id)
-                    geobi_region_name + geobi_region_coord (region_id)
-```
 
 ## Таблицы
 
@@ -34,7 +21,6 @@ medtube_sales  ──── medtube_customer (customer_type_id)
 | `customer_type_id` | int / varchar | Идентификатор типа покупателя (ключ к `medtube_customer`) |
 | `sales_channel_id` | int / varchar | Идентификатор канала продажи (ключ к `medtube_channels`) |
 
-*Гранулярность — одна строка: одна продажа одного продукта.*
 
 ### medtube_products — справочник продуктов
 
@@ -84,15 +70,8 @@ medtube_sales  ──── medtube_customer (customer_type_id)
 
 В проекте используются два датасета DataLens, собранные на одном подключении:
 
-| Датасет | Состав (таблицы) | Назначение |
-|---|---|---|
-| **Продажи** | `medtube_sales` + `medtube_products` + `medtube_suppliers` + `medtube_customer` + `medtube_channels` + `geobi_region_name` | Все чарты вкладок «Обзор продаж» и «Детализация продаж»: метрики, динамика, рейтинги, структура продаж, таблица детализации; поля региона нужны для фильтров |
-| **Продажи — география** | `medtube_sales` + `geobi_region_name` + `geobi_region_coord` | Геочарт на вкладке «Обзор продаж»: карта суммы продаж по регионам |
+| Датасет | Состав (таблицы) |
+|---|---|
+| **Продажи** | `medtube_sales` + `medtube_products` + `medtube_suppliers` + `medtube_customer` + `medtube_channels` + `geobi_region_name` |
+| **Продажи — география** | `medtube_sales` + `geobi_region_name` + `geobi_region_coord` |
 
-Датасет для географии сделан отдельным, потому что чарт в DataLens строится на одном датасете: полям `polygons` нужно находиться рядом с метриками продаж, иначе карта не построится. Кроме того, отдельный датасет не перегружает основной объёмным полем геометрии и исключает дублирование одноимённых полей при соединении двух геотаблиц с одинаковыми ключами.
-
-## Примечания
-
-- В данных встречаются продажи с нулевой суммой — при расчёте среднего чека учитывается это как особенность источника.
-- Средний чек считается по формуле: сумма продаж / количество проданных товаров (`SUM(total_sale_amount) / SUM(quantity)`), а не как средняя цена по строкам.
-- Типы полей указаны предположительно по смыслу; точные типы — по метаданным базы.
