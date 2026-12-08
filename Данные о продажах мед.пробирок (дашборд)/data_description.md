@@ -2,7 +2,7 @@
 
 ## Источник
 
-- **СУБД:** PostgreSQL (учебная база курса).
+- **СУБД:** PostgreSQL
 - **Период данных:** 01.01.2023 – 31.12.2024.
 
 ## Таблицы
@@ -12,21 +12,21 @@
 | Поле | Тип | Описание |
 |---|---|---|
 | `date_of_sale` | date | Дата продажи, момент совершения сделки |
-| `product_id` | int / varchar | Идентификатор продукта (ключ к `medtube_products`) |
+| `product_id` | int | Идентификатор продукта |
 | `quantity` | int | Количество проданного продукта |
 | `sale_price` | numeric | Цена, по которой продукт был реализован |
 | `total_sale_amount` | numeric | Общая сумма продажи |
-| `region_id` | int / varchar | Идентификатор региона (ключ к геотаблицам) |
-| `supplier_id` | int / varchar | Идентификатор поставщика (ключ к `medtube_suppliers`) |
-| `customer_type_id` | int / varchar | Идентификатор типа покупателя (ключ к `medtube_customer`) |
-| `sales_channel_id` | int / varchar | Идентификатор канала продажи (ключ к `medtube_channels`) |
+| `region_id` | int | Идентификатор региона (ключ к геотаблицам) |
+| `supplier_id` | int | Идентификатор поставщика |
+| `customer_type_id` | int | Идентификатор типа покупателя |
+| `sales_channel_id` | int | Идентификатор канала продажи |
 
 
 ### medtube_products — справочник продуктов
 
 | Поле | Тип | Описание |
 |---|---|---|
-| `product_id` | int / varchar | Идентификатор продукта (PK) |
+| `product_id` | int | Идентификатор продукта |
 | `product_name` | varchar | Название продукта |
 | `category` | varchar | Категория продукта |
 
@@ -34,37 +34,36 @@
 
 | Поле | Тип | Описание |
 |---|---|---|
-| `supplier_id` | int / varchar | Идентификатор поставщика (PK) |
+| `supplier_id` | int | Идентификатор поставщика |
 | `supplier_name` | varchar | Название поставщика |
 
 ### medtube_customer — справочник типов покупателей
 
 | Поле | Тип | Описание |
 |---|---|---|
-| `customer_type_id` | int / varchar | Идентификатор типа покупателя (PK) |
+| `customer_type_id` | int | Идентификатор типа покупателя |
 | `customer_type` | varchar | Тип покупателя (например, розничный или оптовый) |
 
 ### medtube_channels — справочник каналов продаж
 
 | Поле | Тип | Описание |
 |---|---|---|
-| `sales_channel_id` | int / varchar | Идентификатор канала продажи (PK) |
+| `sales_channel_id` | int | Идентификатор канала продажи |
 | `sales_channel` | varchar | Канал продажи |
 
 ### geobi_region_name — геосправочник: названия регионов
 
 | Поле | Тип | Описание |
 |---|---|---|
-| `region_id` | int / varchar | Идентификатор региона (PK) |
+| `region_id` | int | Идентификатор региона |
 | `region_name` | varchar | Название региона |
-| `population` | numeric | Численность населения региона |
 
 ### geobi_region_coord — геосправочник: геометрия регионов
 
 | Поле | Тип | Описание |
 |---|---|---|
-| `region_id` | int / varchar | Идентификатор региона (PK) |
-| `polygons` | geometry / varchar | Координаты границ региона — используются геочартом с заливкой территорий |
+| `region_id` | int | Идентификатор региона |
+| `polygons` | geopolygon | Координаты границ региона |
 
 ## Датасеты дашборда
 
